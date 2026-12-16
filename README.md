@@ -41,7 +41,7 @@ HusTV/
 
 ## Getting started
 
-Requirements: Node.js 20+, a MongoDB database, and Clerk, Stripe, Cloudinary and Inngest accounts (free tiers work).
+Requirements: Node.js 22+, a MongoDB database, and Clerk, Stripe, Cloudinary and Inngest accounts (free tiers work).
 
 ```bash
 git clone https://github.com/Hieu7825/HusTV
@@ -60,6 +60,15 @@ npm install
 npm run dev               # http://localhost:5173
 ```
 
+## Tests
+
+```bash
+cd HusTV/client && npm test   # Vitest + Testing Library
+cd HusTV/server && npm test   # Node's built-in test runner
+```
+
+GitHub Actions runs lint, tests and the production build on every push and pull request.
+
 ## Screenshots
 
 | Light mode | Movie list |
@@ -69,7 +78,7 @@ npm run dev               # http://localhost:5173
 ## Next steps
 
 - Deploy a public demo.
-- Add automated tests for the payment and webhook flow.
+- Extend the tests to the payment and webhook flow.
 
 ## License
 

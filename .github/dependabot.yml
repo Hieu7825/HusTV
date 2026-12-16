@@ -1,9 +1,11 @@
 version: 2
+# Only security updates (enabled in repo settings); no routine version-bump PRs.
 updates:
   - package-ecosystem: "npm"
     directory: "/HusTV/client"
     schedule:
       interval: "monthly"
+    open-pull-requests-limit: 0
     groups:
       client-deps:
         patterns: ["*"]
@@ -11,6 +13,7 @@ updates:
     directory: "/HusTV/server"
     schedule:
       interval: "monthly"
+    open-pull-requests-limit: 0
     groups:
       server-deps:
         patterns: ["*"]

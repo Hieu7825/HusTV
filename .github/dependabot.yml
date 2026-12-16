@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/HusTV/client"
+    schedule:
+      interval: "monthly"
+    groups:
+      client-deps:
+        patterns: ["*"]
+  - package-ecosystem: "npm"
+    directory: "/HusTV/server"
+    schedule:
+      interval: "monthly"
+    groups:
+      server-deps:
+        patterns: ["*"]

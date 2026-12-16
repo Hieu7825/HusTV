@@ -1,109 +1,76 @@
-# HusTV - Nền Tảng Xem Phim Trực Tuyến (Movie Streaming Platform)
+# HusTV
 
-HusTV là một nền tảng xem phim trực tuyến hiện đại, được xây dựng sử dụng mô hình Client-Server với giao diện đẹp mắt, hỗ trợ chế độ sáng/tối tự động và tích hợp hệ thống thanh toán gói cước thành viên cao cấp.
+A full-stack movie streaming platform with paid memberships: users browse and watch films, subscribe through Stripe, and admins manage the catalogue and plans from a dashboard.
 
----
+**Stack:** React 19 · Vite · Tailwind CSS v4 · Node.js / Express 5 · MongoDB (Mongoose) · Clerk · Stripe · Inngest · Cloudinary
 
-## 📋 Mục Lục
-1. [Tính Năng Chính](#-tính-năng-chính)
-2. [Công Nghệ Sử Dụng](#-công-nghệ-sử-dụng)
-3. [Cấu Trúc Thư Mục](#-cấu-trúc-thư-mục)
-4. [Hình Ảnh Giao Diện](#-hình-ảnh-giao-diện)
-5. [Hướng Dẫn Cài Đặt & Chạy](#-hướng-dẫn-cài-đặt--chạy)
+[Tiếng Việt](README.vi.md)
 
----
+![Home page, dark mode](./HusTV/client/src/assets/image/home_dark.png)
 
-## 🚀 Tính Năng Chính
+## Features
 
-### 👤 Cho Người Dùng (Client)
-* **Xác thực & Bảo mật**: Đăng ký, đăng nhập an toàn qua hệ thống **Clerk** (hỗ trợ Google, Email).
-* **Khám phá phim**: Trang chủ đẹp mắt với Hero Carousel giới thiệu phim nổi bật, bộ lọc phim theo thể loại và thanh tìm kiếm thời gian thực.
-* **Chi tiết phim phong phú**: Xem trailer, cốt truyện, diễn viên, năm sản xuất, thời lượng và xếp hạng đánh giá từ người dùng.
-* **Yêu thích**: Lưu phim yêu thích vào danh sách cá nhân để truy cập nhanh chóng.
-* **Gói cước thành viên**: Đăng ký và gia hạn dịch vụ xem phim qua **Stripe Payment Gateway** (đồng bộ qua Stripe Webhook).
-* **Trình phát video chất lượng cao**: Trình phát phim chuẩn TV với hiệu ứng phát sáng viền và tự động lưu tiến trình xem phim.
+**For viewers**
+- Sign up and sign in with Clerk (Google or email).
+- Home page with a hero carousel, genre filters and real-time search.
+- Movie pages with trailer, plot, cast, runtime and user ratings.
+- Favourites list and saved watch progress.
+- Paid membership plans through Stripe Checkout, kept in sync by Stripe webhooks.
+- Video player for HLS or MP4 streams.
+- Automatic light and dark theme.
 
-### 👑 Cho Quản Trị Viên (Admin Dashboard)
-* **Báo cáo thống kê**: Tổng quan doanh thu, số lượt đăng ký gói, tổng số phim và tổng số người dùng thành viên.
-* **Quản lý Phim**: Thêm, sửa, xóa phim (hỗ trợ nhập link phim streaming HLS/MP4, link backdrop, poster, trailer, các thông tin chi tiết).
-* **Quản lý Thể loại**: Cấu hình các thể loại phim phong phú.
-* **Quản lý Gói cước**: Tạo và thiết lập giá, thời hạn các gói dịch vụ trực tiếp đồng bộ với Stripe.
+**For admins**
+- Dashboard with revenue, subscriptions, movie and member counts.
+- Manage movies (stream link, poster, backdrop, trailer, details), genres and membership plans; plans sync with Stripe.
 
----
+## How it works
 
-## 🛠️ Công Nghệ Sử Dụng
+- **Client:** React SPA built with Vite and Tailwind CSS v4.
+- **Server:** Express 5 REST API with Clerk middleware for auth.
+- **Payments:** Stripe Checkout creates the subscription; a webhook confirms payment and updates the membership in MongoDB.
+- **Background jobs:** Inngest handles event-driven tasks, and a scheduled job checks subscription expiry.
+- **Media:** images are stored on Cloudinary; emails go out over SMTP with Nodemailer.
 
-| Thành phần | Công nghệ / Thư viện |
-| :--- | :--- |
-| **Frontend** | React 19, Vite, Tailwind CSS v4, React Router DOM v7, Lucide React, React Hot Toast |
-| **Backend** | Node.js, Express, Stripe SDK, Inngest (Xử lý hàng đợi/cron), Clerk SDK |
-| **Database** | MongoDB, Mongoose |
-| **Payment & Auth**| Stripe Checkout & Webhooks, Clerk Authentication |
+## Project structure
 
----
-
-## 📁 Cấu Trúc Thư Mục
-
-```text
+```
 HusTV/
-├── client/           # Frontend React + Vite
-│   ├── src/
-│   │   ├── components/  # Các component tái sử dụng (Navbar, Card, SearchBar,...)
-│   │   ├── pages/       # Các trang chính và trang quản trị (Admin)
-│   │   └── index.css    # Cấu hình Tailwind v4 và các biến CSS theme
-└── server/           # Backend Node.js + Express
-    ├── controllers/  # Logic điều hướng và xử lý chính
-    ├── models/       # Schema MongoDB (User, Video, Genre, Plan, Booking)
-    ├── routes/       # Các endpoint API định tuyến
-    └── server.js     # Khởi tạo và cấu hình Server
+├── client/   React + Vite frontend (pages, components, admin screens)
+└── server/   Express API (controllers, models, routes, inngest, cron)
 ```
 
-## 📸 Hình Ảnh Giao Diện
+## Getting started
 
-### 🏠 Trang Chủ - Chế Độ Tối (Default)
-![Trang Chủ - Dark Mode](./HusTV/client/src/assets/image/home_dark.png)
+Requirements: Node.js 20+, a MongoDB database, and Clerk, Stripe, Cloudinary and Inngest accounts (free tiers work).
 
-### 🏠 Trang Chủ - Chế Độ Sáng
-![Trang Chủ - Light Mode](./HusTV/client/src/assets/image/home_light.png)
+```bash
+git clone https://github.com/Hieu7825/HusTV
+cd HusTV/HusTV
 
-### 🎬 Trang Danh Sách Phim - Chế Độ Tối
-![Danh Sách Phim - Dark Mode](./HusTV/client/src/assets/image/movies_dark.png)
+# Backend
+cd server
+cp .env.example .env      # fill in your own keys
+npm install
+npm run server            # http://localhost:3000
 
-### 🎬 Trang Danh Sách Phim - Chế Độ Sáng
-![Danh Sách Phim - Light Mode](./HusTV/client/src/assets/image/movies_light.png)
+# Frontend (in a second terminal)
+cd ../client
+cp .env.example .env
+npm install
+npm run dev               # http://localhost:5173
+```
 
----
+## Screenshots
 
-## 💻 Hướng Dẫn Cài Đặt & Chạy
+| Light mode | Movie list |
+| --- | --- |
+| ![Home page, light mode](./HusTV/client/src/assets/image/home_light.png) | ![Movie list, dark mode](./HusTV/client/src/assets/image/movies_dark.png) |
 
-### 1. Khởi chạy Backend Server
-1. Truy cập thư mục server:
-   ```bash
-   cd HusTV/server
-   ```
-2. Cài đặt các gói phụ trợ:
-   ```bash
-   npm install
-   ```
-3. Tạo file `.env` dựa trên cấu hình mẫu và cấu hình:
-   * `MONGO_URI`, `CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`.
-4. Chạy Server ở môi trường phát triển:
-   ```bash
-   npm run dev
-   ```
+## Next steps
 
-### 2. Khởi chạy Frontend Client
-1. Truy cập thư mục client:
-   ```bash
-   cd HusTV/client
-   ```
-2. Cài đặt các thư viện:
-   ```bash
-   npm install
-   ```
-3. Tạo file `.env` và cung cấp:
-   * `VITE_CLERK_PUBLISHABLE_KEY`, `VITE_API_URL` (trỏ đến backend endpoint).
-4. Khởi chạy Client:
-   ```bash
-   npm run dev
-   ```
+- Deploy a public demo.
+- Add automated tests for the payment and webhook flow.
+
+## License
+
+MIT

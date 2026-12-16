@@ -1,10 +1,10 @@
 // client/src/components/admin/movie-form/VideoUploadInput.jsx
 import React from "react";
-import { PlayCircle, Upload, Trash2, Youtube, FileVideo } from "lucide-react";
+import { PlayCircle, Upload, Trash2, Clapperboard, FileVideo } from "lucide-react";
 
 const VideoUploadInput = ({ type, file, onUpload, onRemove }) => {
   const label = type === "trailer" ? "Trailer Video" : "Full Movie Video";
-  const icon = type === "trailer" ? Youtube : FileVideo;
+  const icon = type === "trailer" ? Clapperboard : FileVideo;
 
   const formatFileSize = (bytes) => {
     if (!bytes || bytes === 0) return "0 Bytes";

@@ -48,7 +48,7 @@ const MySubscriptions = () => {
         currentPlan = currentSubscription?.isPaid
           ? currentSubscription?.plan
           : null;
-      } catch (subError) {
+      } catch {
         currentPlan = null;
       }
 

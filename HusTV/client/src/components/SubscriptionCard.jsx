@@ -16,7 +16,6 @@ const SubscriptionCard = ({
   ],
   isPopular = false,
   duration = "Monthly",
-  tierRank = 1,
 }) => {
   const navigate = useNavigate();
 

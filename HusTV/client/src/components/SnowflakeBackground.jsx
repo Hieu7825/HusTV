@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 
-const Snowflake = ({ id, style }) => {
+const Snowflake = ({ style }) => {
   return (
     <div className="absolute pointer-events-none" style={style}>
       <div

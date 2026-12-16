@@ -125,7 +125,7 @@ const MovieDetails = () => {
       const isValidObjectId = /^[0-9a-fA-F]{24}$/.test(movie._id);
       console.log("❤️ Is valid ObjectId?:", isValidObjectId);
 
-      const response = await userService.toggleFavorite(movie._id);
+      await userService.toggleFavorite(movie._id);
 
       // Toggle local state
       setIsLiked(!isLiked);

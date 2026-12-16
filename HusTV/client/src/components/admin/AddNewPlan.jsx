@@ -36,7 +36,7 @@ const AddNewPlan = ({ plan, onClose, onSave }) => {
   useEffect(() => {
     if (plan) {
       // Don't include tierRank when editing
-      const { tierRank, ...planWithoutRank } = plan;
+      const { tierRank: _tierRank, ...planWithoutRank } = plan;
       setFormData(planWithoutRank);
     }
   }, [plan]);

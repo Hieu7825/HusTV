@@ -77,7 +77,7 @@ export const videoService = {
                 width: response.width,
                 height: response.height,
               });
-            } catch (parseError) {
+            } catch {
               reject(new Error("Failed to parse Cloudinary response"));
             }
           } else {

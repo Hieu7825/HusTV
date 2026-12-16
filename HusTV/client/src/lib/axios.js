@@ -22,7 +22,7 @@ api.interceptors.request.use(
             config.headers.Authorization = `Bearer ${token}`;
             console.log("✅ Clerk token attached");
           }
-        } catch (tokenError) {
+        } catch {
           // Token fetch failed - không phải lỗi nghiêm trọng
           console.log(
             "ℹ️ Could not fetch token (public route or not signed in)"

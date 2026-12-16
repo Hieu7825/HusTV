@@ -93,7 +93,7 @@ const HeroSection = () => {
   const showSlider = (type) => {
     if (carouselData.length === 0) return;
 
-    let newIndex = activeSlide;
+    let newIndex;
     if (type === "next") {
       newIndex = (activeSlide + 1) % carouselData.length;
       setCarouselClass("next");
